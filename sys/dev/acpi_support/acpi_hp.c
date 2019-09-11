@@ -353,7 +353,7 @@ DRIVER_MODULE(acpi_hp, acpi_wmi, acpi_hp_driver, 0, 0);
 MODULE_DEPEND(acpi_hp, acpi_wmi, 1, 1, 1);
 MODULE_DEPEND(acpi_hp, acpi, 1, 1, 1);
 
-static void	
+static void
 acpi_hp_evaluate_auto_on_off(struct acpi_hp_softc *sc)
 {
 	int	res;
@@ -836,7 +836,7 @@ acpi_hp_sysctl_set(struct acpi_hp_softc *sc, int method, int arg, int oldarg)
 			break;
 		case ACPI_HP_METHOD_CMI_DETAIL:
 			sc->cmi_detail = arg;
-			if ((arg & ACPI_HP_CMI_DETAIL_SHOW_MAX_INSTANCE) != 
+			if ((arg & ACPI_HP_CMI_DETAIL_SHOW_MAX_INSTANCE) !=
 			    (oldarg & ACPI_HP_CMI_DETAIL_SHOW_MAX_INSTANCE)) {
 			    sc->cmi_order_size = -1;
 			}
@@ -1234,7 +1234,7 @@ acpi_hp_hex_decode(char* buffer)
 		else
 			if (!((buffer[i] >= '0' && buffer[i] <= '9') ||
 		    	    (buffer[i] >= 'A' && buffer[i] <= 'F')))
-				return;			
+				return;
 	}
 
 	for (i = 0; i<length; i += 3) {
@@ -1346,7 +1346,7 @@ acpi_hp_hpcmi_read(struct cdev *dev, struct uio *buf, int flag)
 		if (!sbuf_done(&sc->hpcmi_sbuf)) {
 			if (sc->cmi_order_size < 0) {
 				maxInstance = sc->has_cmi;
-				if (!(sc->cmi_detail & 
+				if (!(sc->cmi_detail &
 				    ACPI_HP_CMI_DETAIL_SHOW_MAX_INSTANCE) &&
 				    maxInstance > 0) {
 					maxInstance--;
@@ -1367,7 +1367,7 @@ acpi_hp_hpcmi_read(struct cdev *dev, struct uio *buf, int flag)
 						     ++i) {
 				if (sc->cmi_order[i].sequence > sequence) {
 								pos = i;
-								break; 							
+								break;
 							}
 						}
 						for (i=sc->cmi_order_size;
