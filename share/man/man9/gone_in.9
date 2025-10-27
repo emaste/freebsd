@@ -44,9 +44,6 @@ driver or some other functionality that is deprecated, and is planned for
 removal in a future
 .Fx
 release.
-The notice is sent to the kernel
-.Xr dmesg 8
-log and will appear on the console.
 The
 .Fa major
 argument specifies the major version of the
@@ -64,12 +61,23 @@ page.
 .Nm gone_in_dev
 will prepend driver name before the notice.
 .Pp
+The
+.Fn gone_in
+and
+.Fn gone_in_dev
+functions take a
+.Xr printf 9
+style format string and arguments.
+The formatted notice is sent to the kernel
+.Xr dmesg 8
+log and will appear on the console.
+.Pp
 In releases before
 .Fa major
-the provided notice will be appended with
+these functions append a message
 .Do
 To be removed in FreeBSD
-.Fa major Ns
+.Fa major
 .Dc .
 In releases equal to and after
 .Fa major
@@ -82,7 +90,7 @@ To be removed without further notice.
 void
 example_api(foo_t *args)
 {
-	gone_in(16, "Warning! %s[%u] uses obsolete API. ",
+	gone_in(16, "Warning! %s[%u] uses obsolete API.\\n",
 	    curthread->td_proc->p_comm, curthread->td_proc->p_pid);
 
 	/* API implementation omitted. */
@@ -93,7 +101,7 @@ example_driver_attach(struct example_driver_softc *sc)
 {
 	/* Attach code omitted. */
 
-        gone_in_dev(sc->dev, 16, "driver is deprecated");
+        gone_in_dev(sc->dev, 16, "driver is deprecated\\n");
 }
 .Ed
 .Sh HISTORY
