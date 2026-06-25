@@ -271,8 +271,8 @@ struct accept_filter_arg {
 #define	AF_HYPERV	43		/* HyperV sockets */
 #define	AF_DIVERT	44		/* divert(4) */
 #define	AF_IPFWLOG	46
-
-#define	AF_MAX		47
+#define	AF_CAN		48		/* Controller Area Network */
+#define	AF_MAX		48
 
 /*
  * Structure used by kernel to store most
@@ -347,6 +347,7 @@ struct sockproto {
 #define	PF_HYPERV	AF_HYPERV
 #define	PF_DIVERT	AF_DIVERT
 #define	PF_IPFWLOG	AF_IPFWLOG
+#define	PF_CAN		AF_CAN
 
 #define	PF_MAX		AF_MAX
 
