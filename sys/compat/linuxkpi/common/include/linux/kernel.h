@@ -40,6 +40,7 @@
 #include <sys/syslog.h>
 #include <sys/time.h>
 
+#include <linux/align.h>
 #include <linux/array_size.h>
 #include <linux/bitops.h>
 #include <linux/build_bug.h>
@@ -126,12 +127,6 @@ extern int linuxkpi_warn_dump_stack;
 
 #define	oops_in_progress	SCHEDULER_STOPPED()
 
-#undef	ALIGN
-#define	ALIGN(x, y)		roundup2((x), (y))
-#define	ALIGN_DOWN(x, y)	rounddown2(x, y)
-#undef PTR_ALIGN
-#define	PTR_ALIGN(p, a)		((__typeof(p))ALIGN((uintptr_t)(p), (a)))
-#define	IS_ALIGNED(x, a)	(((x) & ((__typeof(x))(a) - 1)) == 0)
 #define	__KERNEL_DIV_ROUND_UP(x, n)	howmany(x, n)
 #define	FIELD_SIZEOF(t, f)	sizeof(((t *)0)->f)
 
