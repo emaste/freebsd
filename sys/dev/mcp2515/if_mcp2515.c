@@ -480,6 +480,7 @@ mcp2515_tx_task(void *arg, int pending __unused)
 			if_inc_counter(sc->ifp, IFCOUNTER_OERRORS, 1);
 		}
 		sx_xunlock(&sc->sx);
+		// XXX m may have been freed by mcp_hw_send m_pullup
 		m_freem(m);
 	}
 }
