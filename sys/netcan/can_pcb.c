@@ -146,6 +146,7 @@ can_pcbbind(struct canpcb *canp, struct sockaddr_can *scan)
 		NET_EPOCH_EXIT(et);
 		if (ifp == NULL)
 			return (ENODEV);
+		// XXX check that it is CAN interface
 		canp->canp_ifindex = scan->can_ifindex;
 		/*
 		 * Binding to a specific interface gives the socket a default
