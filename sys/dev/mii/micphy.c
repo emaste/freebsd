@@ -53,11 +53,13 @@
 
 #include "miibus_if.h"
 
+#ifdef FDT
 #include <dev/fdt/fdt_common.h>
 #include <dev/ofw/openfirm.h>
 #include <dev/ofw/ofw_bus.h>
 #include <dev/ofw/ofw_bus_subr.h>
 #include <dev/mii/mii_fdt.h>
+#endif
 
 #define	MII_KSZPHY_EXTREG			0x0b
 #define	 KSZPHY_EXTREG_WRITE			(1 << 15)
@@ -114,6 +116,7 @@ static const struct mii_phy_funcs micphy_funcs = {
 	micphy_reset
 };
 
+#ifdef FDT
 static uint32_t
 ksz9031_read(struct mii_softc *sc, uint32_t devaddr, uint32_t reg)
 {
@@ -237,6 +240,7 @@ ksz9021_load_values(struct mii_softc *sc, phandle_t node)
 	    "txd0-skew-ps", 0xf, 0, "txd1-skew-ps", 0xf, 4,
 	    "txd2-skew-ps", 0xf, 8, "txd3-skew-ps", 0xf, 12);
 }
+#endif
 
 static int
 micphy_probe(device_t dev)
@@ -248,11 +252,15 @@ micphy_probe(device_t dev)
 static int
 micphy_attach(device_t dev)
 {
+#ifdef FDT
 	mii_fdt_phy_config_t *cfg;
+#endif
 	struct mii_softc *sc;
+#ifdef FDT
 	phandle_t node;
 	device_t miibus;
 	device_t parent;
+#endif
 
 	sc = device_get_softc(dev);
 
@@ -263,6 +271,7 @@ micphy_attach(device_t dev)
 	if (sc->mii_mpd_model == MII_MODEL_MICREL_KSZ8081)
 		return (0);
 
+#ifdef FDT
 	miibus = device_get_parent(dev);
 	parent = device_get_parent(miibus);
 
@@ -279,6 +288,9 @@ micphy_attach(device_t dev)
 	mii_fdt_free_config(cfg);
 
 	return (0);
+#else
+	return (EDOOFUS);
+#endif
 }
 
 static void
