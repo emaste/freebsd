@@ -251,7 +251,7 @@ vmd_attach(device_t dev)
 	struct pcib_window *w;
 	struct vmd_type *t;
 	struct vmd_irq *vi;
-	uint16_t vid, did;
+	uint16_t vid, did, reg;
 	uint32_t bar;
 	int i, j, error;
 	char buf[64];
@@ -286,7 +286,12 @@ vmd_attach(device_t dev)
 	sc->vmd_bus_start = 0;
 	if ((t->flags & BUS_RESTRICT) &&
 	    (pci_read_config(dev, VMD_CAP, 2) & VMD_BUS_RESTRICT)) {
-		switch (VMD_BUS_START(pci_read_config(dev, VMD_CONFIG, 2))) {
+		reg = pci_read_config(dev, VMD_CONFIG, 2);
+		if (reg == 0xffff) {
+			device_printf(dev, "Error reading bus offset\n");
+			goto fail;
+		}
+		switch (VMD_BUS_START(reg)) {
 		case 0:
 			sc->vmd_bus_start = 0;
 			break;
@@ -294,11 +299,9 @@ vmd_attach(device_t dev)
 			sc->vmd_bus_start = 128;
 			break;
 		case 2:
+		case 3:
 			sc->vmd_bus_start = 224;
 			break;
-		default:
-			device_printf(dev, "Unknown bus offset\n");
-			goto fail;
 		}
 	}
 	sc->vmd_bus_end = MIN(PCI_BUSMAX, sc->vmd_bus_start +
