@@ -107,6 +107,7 @@ static const struct mii_phydesc micphys[] = {
 	MII_PHY_DESC(MICREL, KSZ8081),
 	MII_PHY_DESC(MICREL, KSZ9021),
 	MII_PHY_DESC(MICREL, KSZ9031),
+	MII_PHY_DESC(MICREL, KSZ9131),
 	MII_PHY_END
 };
 
@@ -269,6 +270,9 @@ micphy_attach(device_t dev)
 
 	/* Nothing further to configure for 8081 model. */
 	if (sc->mii_mpd_model == MII_MODEL_MICREL_KSZ8081)
+		return (0);
+
+	if (sc->mii_mpd_model == MII_MODEL_MICREL_KSZ9131)
 		return (0);
 
 #ifdef FDT
