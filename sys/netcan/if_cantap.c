@@ -241,6 +241,7 @@ cantap_dev_read(struct cdev *dev, struct uio *uio, int ioflag)
 		error = EMSGSIZE;
 	for (; m != NULL && error == 0; m = m->m_next)
 		error = uiomove(mtod(m, void *), m->m_len, uio);
+	// XXX m is NULL here
 	m_freem(m);
 	return (error);
 }
@@ -348,6 +349,7 @@ cantap_clone_destroy(struct if_clone *ifc, struct ifnet *ifp, uint32_t flags)
 {
 	struct cantap_softc *sc = ifp->if_softc;
 
+	// XXX blocks on threads in d_read/d_poll
 	destroy_dev(sc->sc_cdev);	/* drains cdev threads */
 	bpfdetach(ifp);
 	if_detach(ifp);
