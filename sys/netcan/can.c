@@ -107,6 +107,7 @@ can_output(struct canpcb *canp, u_int ifindex, struct mbuf *m)
 		m_freem(m);
 		return (ENXIO);
 	}
+	// XXX check that it is CAN interface
 	if ((if_getflags(ifp) & IFF_UP) == 0) {
 		NET_EPOCH_EXIT(et);
 		m_freem(m);
