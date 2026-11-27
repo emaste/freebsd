@@ -266,6 +266,7 @@ can_send(struct socket *so, int flags, struct mbuf *m, struct sockaddr *nam,
 	/* Ensure the frame header is contiguous for filtering / bpf. */
 	if (m->m_len < (int)CAN_MTU) {
 		m = m_pullup(m, CAN_MTU);
+		// XXX incorrect return if tx packet was too small
 		if (m == NULL)
 			return (ENOBUFS);
 	}
