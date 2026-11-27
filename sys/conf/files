@@ -2457,7 +2457,7 @@ dev/mii/jmphy.c			optional miibus | jmphy
 dev/mii/lan867xphy.c		optional miibus | lan867xphy
 dev/mii/lxtphy.c		optional miibus | lxtphy
 dev/mii/mcommphy.c		optional miibus | mcommphy
-dev/mii/micphy.c		optional miibus fdt | micphy fdt
+dev/mii/micphy.c		optional miibus | micphy
 dev/mii/mii.c			optional miibus | mii
 dev/mii/mii_bitbang.c		optional miibus | mii_bitbang
 dev/mii/mii_physubr.c		optional miibus | mii
