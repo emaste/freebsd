@@ -36,7 +36,7 @@ slcand_start()
 	echo "Starting ${name}."
 	/usr/sbin/daemon -p "${pidfile}" -t "${name}" \
 	    -o "/var/log/${name}.log" \
-	    /usr/local/sbin/slcand ${slcand_flags} "${slcand_device}" \
+	    /usr/sbin/slcand ${slcand_flags} "${slcand_device}" \
 	    "${slcand_ifname}"
 }
 
