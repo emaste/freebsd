@@ -274,6 +274,7 @@ struct accept_filter_arg {
 #define	AF_IPFWLOG	46
 #define	AF_CAN		48		/* Controller Area Network */
 #define	AF_MAX		48
+#endif
 
 /*
  * Structure used by kernel to store most
