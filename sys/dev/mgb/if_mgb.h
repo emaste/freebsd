@@ -43,6 +43,10 @@
 
 /** Reset **/
 #define MGB_HW_CFG			0x10 /** H/W Configuration Register **/
+#define MGB_HW_LED3_EN			0x800000
+#define MGB_HW_LED2_EN			0x400000
+#define MGB_HW_LED1_EN			0x200000
+#define MGB_HW_LED0_EN			0x100000
 #define MGB_LITE_RESET 			0x2
 
 /** MAC **/

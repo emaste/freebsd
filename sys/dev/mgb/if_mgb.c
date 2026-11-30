@@ -1485,6 +1485,20 @@ mgb_hw_teardown(struct mgb_softc *sc)
 	return (err);
 }
 
+static void
+mgb_led_init(struct mgb_softc *sc)
+{
+	uint32_t reg;
+
+	if (pci_get_device(sc->dev) != MGB_LAN7430_DEVICEID)
+		return;
+
+	/* Set GPIO MUX for LEDs. */
+	reg = CSR_READ_REG(sc, MGB_HW_CFG);
+	reg |= MGB_HW_LED0_EN | MGB_HW_LED1_EN;
+	CSR_WRITE_REG(sc, MGB_HW_CFG, reg);
+}
+
 static int
 mgb_hw_init(struct mgb_softc *sc)
 {
@@ -1527,6 +1541,8 @@ mgb_hw_init(struct mgb_softc *sc)
 		CSR_WRITE_REG(sc, SGMII_CTL, sgmii_ctl);
 		sc->sgmii_en = true;
 	}
+
+	mgb_led_init(sc);
 
 	error = mgb_dmac_reset(sc);
 	if (error != 0)
