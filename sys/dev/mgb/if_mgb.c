@@ -1490,7 +1490,7 @@ mgb_led_init(struct mgb_softc *sc)
 {
 	uint32_t reg;
 
-	if (pci_get_device(sc->dev) != MGB_LAN7430_DEVICEID)
+	if (pci_get_device(sc->dev) != MGB_LAN7430_DEVICE_ID)
 		return;
 
 	/* Set GPIO MUX for LEDs. */
