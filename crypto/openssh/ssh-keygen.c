@@ -67,7 +67,7 @@
 #include "ssh-pkcs11.h"
 #endif
 
-#define DEFAULT_KEY_TYPE_NAME "ed25519"
+#define DEFAULT_KEY_TYPE_NAME "ecdsa"
 
 /*
  * Default number of bits in the RSA and ECDSA keys.  These value can be
@@ -78,7 +78,7 @@
  * Management Part 1 rev 4 section 5.6.1.
  */
 #define DEFAULT_BITS		3072
-#define DEFAULT_BITS_ECDSA	256
+#define DEFAULT_BITS_ECDSA	384
 
 #define KEY_COMMENT_MAX		(NI_MAXHOST + 1024)
 
