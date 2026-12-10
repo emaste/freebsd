@@ -1567,6 +1567,8 @@ nftw_ordered(const char *path, int (*fn)(const char *, const struct stat *, int,
 			fnflag = FTW_SLN;
 			break;
 		default:
+			pr_err("%s: %s: unexpected fts_info %d\n", prog,
+			    cur->fts_path, cur->fts_info);
 			error = -1;
 			goto done;
 		}
