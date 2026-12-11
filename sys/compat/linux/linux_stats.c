@@ -547,6 +547,14 @@ linux_to_bsd_stat_flags(int linux_flags, int *out_flags)
 {
 	int flags, unsupported;
 
+	/*
+	 * AT_STATX_DONT_SYNC is an optimization.  As long as we don't have a
+	 * native implementation of this functionality we can just ignore it;
+	 * we won't save the network filesystem traffic but it should be
+	 * functionally correct.
+	 */
+	linux_flags &= ~LINUX_AT_STATX_DONT_SYNC;
+
 	unsupported = linux_flags & ~(LINUX_AT_SYMLINK_NOFOLLOW |
 	    LINUX_AT_EMPTY_PATH | LINUX_AT_NO_AUTOMOUNT);
 	if (unsupported != 0) {

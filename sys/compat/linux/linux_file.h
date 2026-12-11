@@ -42,6 +42,7 @@
 		 * have such facility (automount), we can simply ignore this flag.
 		 */
 #define	LINUX_AT_EMPTY_PATH		0x1000
+#define	LINUX_AT_STATX_DONT_SYNC	0x4000
 
 /*
  * posix_fadvise advice
