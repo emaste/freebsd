@@ -6332,11 +6332,9 @@ SYSCTL_INT(_debug, OID_AUTO, obsolete_panic, CTLFLAG_RWTUN, &obsolete_panic, 0,
     "Panic when obsolete features are used (0 = never, 1 = if obsolete, "
     "2 = if deprecated)");
 
-static void
-gone_panic(int major, int running, const char *msg, ...)
+static void __printflike(3, 0)
+gone_panic(int major, int running, const char *msg, va_list ap)
 {
-	va_list ap;
-
 	switch (obsolete_panic)
 	{
 	case 0:
@@ -6346,7 +6344,6 @@ gone_panic(int major, int running, const char *msg, ...)
 			return;
 		/* FALLTHROUGH */
 	default:
-		va_start(ap, msg);
 		vpanic(msg, ap);
 	}
 }
@@ -6358,6 +6355,9 @@ _gone_in(int major, const char *msg, ...)
 
 	va_start(ap, msg);
 	gone_panic(major, P_OSREL_MAJOR(__FreeBSD_version), msg, ap);
+	va_end(ap);
+
+	va_start(ap, msg);
 	vprintf(msg, ap);
 	va_end(ap);
 	if (P_OSREL_MAJOR(__FreeBSD_version) < major)
@@ -6373,7 +6373,12 @@ _gone_in_dev(device_t dev, int major, const char *msg, ...)
 
 	va_start(ap, msg);
 	gone_panic(major, P_OSREL_MAJOR(__FreeBSD_version), msg, ap);
-	device_printf(dev, msg, ap);
+	va_end(ap);
+
+	va_start(ap, msg);
+	/* We don't have device_vprintf and may have interleaved output. */
+	printf("%s: ", device_get_nameunit(dev));
+	vprintf(msg, ap);
 	va_end(ap);
 	if (P_OSREL_MAJOR(__FreeBSD_version) < major)
 		device_printf(dev, "to be removed in FreeBSD %d\n", major);
